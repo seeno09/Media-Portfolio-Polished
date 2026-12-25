@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/editorial",
+      "destination": "/editorial.html"
+    }
+  ]
+}
