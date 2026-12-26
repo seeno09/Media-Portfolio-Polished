@@ -255,17 +255,10 @@
 .campaign-stage .hero-bottom{position:absolute;bottom:24px;left:var(--gutter);right:var(--gutter);z-index:5;gap:20px;padding-top:17px;flex-wrap:nowrap;border-color:#ffffff6b}
 .campaign-stage .hero-bottom p{color:var(--cream);max-width:340px;font-size:14px;text-shadow:0 2px 6px #000}
 .campaign-stage .round-link{white-space:nowrap}
-@media(min-width:801px){
- .eating-media{grid-template-columns:repeat(6,minmax(0,1fr))}
- .eating-media .film{grid-column:span 2}
- .eating-media .film:nth-last-child(2){grid-column:2/span 2}
- .eating-media .film:last-child{grid-column:4/span 2}
-}
 @media(min-width:561px) and (max-width:800px){
  .hero-stage.motion-stage.campaign-stage{height:calc(100svh - 90px);min-height:510px}
  .campaign-stage .hero-text{bottom:146px}
  .campaign-stage .hero-controls{bottom:96px}
- .eating-media .film:last-child{grid-column:1/-1;max-width:calc((100% - 16px)/2);justify-self:center}
 }
 @media(max-width:560px){
  .hero-stage.motion-stage.campaign-stage{height:calc(100svh - 90px);min-height:510px}
