@@ -282,3 +282,32 @@
  .campaign-stage .round-link span{width:34px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.campaign-stage .hero-text{transition:none}}
+
+
+/* Edition 7: a panoramic cylindrical film tunnel, with the name at its vanishing point. */
+.tunnel-stage .collage-film{object-position:50% 62%;filter:none}
+.tunnel-stage.campaign-stage:after{
+  background:linear-gradient(180deg,rgba(7,7,7,.55),transparent 17%,transparent 48%,rgba(7,7,7,.18) 72%,rgba(7,7,7,.84) 100%),radial-gradient(ellipse 35% 22% at 50% 66%,rgba(7,7,7,.55),transparent 85%);
+}
+.tunnel-stage.campaign-stage .hero-text{
+  top:64%;bottom:auto;left:50%;width:max-content;max-width:calc(100% - 2 * var(--gutter));transform:translate(-50%,-50%);text-align:center;
+}
+.tunnel-stage.campaign-stage .hero-overline{margin:0 0 11px;letter-spacing:.16em;color:var(--cream);text-shadow:0 2px 9px #000}
+.tunnel-stage.campaign-stage h1{font-size:clamp(84px,12vw,170px);line-height:.8;letter-spacing:-.035em;text-shadow:0 2px 24px #000c}
+.tunnel-stage.campaign-stage .hero-script{margin:13px 0 0;font-size:clamp(28px,3.6vw,48px);color:#f8dfc9;text-shadow:0 2px 14px #000c}
+.tunnel-stage.campaign-stage .hero-controls{bottom:116px}
+@media(max-width:900px){
+  .tunnel-stage.campaign-stage .hero-controls{bottom:103px}
+  .tunnel-stage.campaign-stage .hero-text{top:63%}
+  .tunnel-stage.campaign-stage h1{font-size:clamp(80px,14vw,125px)}
+}
+@media(max-width:560px){
+  .tunnel-stage.campaign-stage:after{
+    background:linear-gradient(180deg,rgba(7,7,7,.58),transparent 19%,transparent 43%,rgba(7,7,7,.2) 70%,rgba(7,7,7,.85) 100%),radial-gradient(ellipse 52% 18% at 50% 66%,rgba(7,7,7,.6),transparent 90%);
+  }
+  .tunnel-stage.campaign-stage .hero-text{top:min(66%,calc(100% - 168px));left:50%;bottom:auto;transform:translate(-50%,-50%);max-width:94%}
+  .tunnel-stage.campaign-stage h1{font-size:clamp(66px,20vw,109px)}
+  .tunnel-stage.campaign-stage .hero-overline{margin-bottom:9px}
+  .tunnel-stage.campaign-stage .hero-script{font-size:clamp(24px,7.5vw,36px);margin-top:10px}
+  .tunnel-stage.campaign-stage .hero-controls{bottom:85px;left:50%;right:auto;transform:translateX(-50%);gap:8px}
+}
