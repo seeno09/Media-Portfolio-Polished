@@ -138,3 +138,14 @@
  .music-note{padding:0}
 }
 @media(prefers-reduced-motion:reduce){.tile-transition{display:none}.motion-stage .hero-text,.quiet-expand{transition:none}}
+/* Balanced counts avoid orphaned cards and empty columns at the end of a spread. */
+@media(min-width:851px){
+ #ethnic .filmstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #nonames .filmstrip{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:561px) and (max-width:850px){
+ #nonames .filmstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+}
+@media(max-width:560px){
+ #nonames .filmstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+}
