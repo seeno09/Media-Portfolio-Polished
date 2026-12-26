@@ -238,3 +238,47 @@
  .live-website-window>.site-expand{width:34px;height:34px;top:8px;right:8px}
 }
 @media(prefers-reduced-motion:reduce){.swipe-track{scroll-behavior:auto}}
+
+/* Edition 06 — an immersive editorial showreel, with the collection on the next scroll. */
+.hero.campaign-hero{display:block;padding:0;min-height:0;background:var(--ink)}
+.hero-stage.motion-stage.campaign-stage{width:100%;height:calc(100svh - 66px);min-height:520px;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;overflow:hidden}
+.campaign-stage .motion-collage{inset:0}
+.campaign-stage .collage-film{object-fit:cover;object-position:center}
+.campaign-stage:after{opacity:1;background:linear-gradient(180deg,rgba(14,12,11,.65),transparent 18%,transparent 42%,rgba(14,12,11,.24) 57%,rgba(14,12,11,.87) 100%),linear-gradient(90deg,rgba(14,12,11,.22),transparent 62%);z-index:2}
+.campaign-stage .hero-mast{position:absolute;z-index:4;top:24px;left:var(--gutter);right:var(--gutter);text-shadow:0 2px 8px #000;gap:20px}
+.campaign-stage .hero-text{position:absolute;top:auto;bottom:126px;left:var(--gutter);width:auto;max-width:calc(100% - 2 * var(--gutter));transform:none;text-align:left;z-index:4}
+.campaign-stage .hero-overline{margin:0 0 16px 4px}
+.campaign-stage h1{font-size:clamp(110px,17vw,254px);line-height:.76;letter-spacing:-.04em;text-shadow:0 4px 32px #0008}
+.campaign-stage .hero-script{margin:18px 0 0 3px;font-size:clamp(36px,4.8vw,72px);color:#fa9a6c;text-shadow:0 2px 14px #000b}
+.campaign-stage .hero-controls{display:flex;align-items:center;gap:8px;position:absolute;bottom:126px;right:var(--gutter);z-index:7}
+.campaign-stage .hero-controls .motion-toggle,.campaign-stage .hero-controls .sound-toggle{position:static;inset:auto;min-height:40px}
+.campaign-stage .hero-bottom{position:absolute;bottom:24px;left:var(--gutter);right:var(--gutter);z-index:5;gap:20px;padding-top:17px;flex-wrap:nowrap;border-color:#ffffff6b}
+.campaign-stage .hero-bottom p{color:var(--cream);max-width:340px;font-size:14px;text-shadow:0 2px 6px #000}
+.campaign-stage .round-link{white-space:nowrap}
+@media(min-width:801px){
+ .eating-media{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .eating-media .film{grid-column:span 2}
+ .eating-media .film:nth-last-child(2){grid-column:2/span 2}
+ .eating-media .film:last-child{grid-column:4/span 2}
+}
+@media(min-width:561px) and (max-width:800px){
+ .hero-stage.motion-stage.campaign-stage{height:calc(100svh - 90px);min-height:510px}
+ .campaign-stage .hero-text{bottom:146px}
+ .campaign-stage .hero-controls{bottom:96px}
+ .eating-media .film:last-child{grid-column:1/-1;max-width:calc((100% - 16px)/2);justify-self:center}
+}
+@media(max-width:560px){
+ .hero-stage.motion-stage.campaign-stage{height:calc(100svh - 90px);min-height:510px}
+ .campaign-stage .hero-mast{top:17px;font-size:9px;line-height:1.5;letter-spacing:.025em;gap:12px}
+ .campaign-stage .hero-text{bottom:145px;left:var(--gutter);max-width:calc(100% - 2 * var(--gutter))}
+ .campaign-stage h1{font-size:clamp(78px,23vw,129px);line-height:.8}
+ .campaign-stage .hero-overline{margin:0 0 10px 2px}
+ .campaign-stage .hero-script{font-size:clamp(27px,8vw,42px);margin-top:12px}
+ .campaign-stage .hero-controls{bottom:87px;left:var(--gutter);right:auto;gap:8px}
+ .campaign-stage .hero-controls .sound-toggle,.campaign-stage .hero-controls .motion-toggle{font-size:10px;padding:7px 12px;min-height:36px}
+ .campaign-stage .hero-bottom{bottom:13px;gap:12px;padding-top:12px;align-items:center}
+ .campaign-stage .hero-bottom p{font-size:11px;line-height:1.45;max-width:62%}
+ .campaign-stage .round-link{font-size:11px;gap:6px}
+ .campaign-stage .round-link span{width:34px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.campaign-stage .hero-text{transition:none}}

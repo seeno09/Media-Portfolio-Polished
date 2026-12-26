@@ -69,7 +69,7 @@ soundToggle?.addEventListener('click',()=>{soundOn=!soundOn;if(soundOn&&motionPa
 soundtrack?.addEventListener('loadedmetadata',()=>{if(soundOn&&montage)soundtrack.currentTime=montage.currentTime});
 montage?.addEventListener('waiting',()=>soundtrack?.pause());
 montage?.addEventListener('seeked',()=>{if(soundOn&&soundtrack?.readyState)soundtrack.currentTime=montage.currentTime;updateSound()});
-mobile.addEventListener?.('change',()=>{if(montage){montage.poster=mobile.matches?montage.dataset.mobilePoster:'/assets/portfolio-fast/v5/home-wide.webp';montage.removeAttribute('src');motionUpdate()}});
+mobile.addEventListener?.('change',()=>{if(montage){montage.poster=mobile.matches?montage.dataset.mobilePoster:'/assets/portfolio-fast/v6/home-wide.webp';montage.removeAttribute('src');motionUpdate()}});
 document.addEventListener('visibilitychange',motionUpdate);viewer.addEventListener('close',motionUpdate);document.addEventListener('click',e=>{if(e.target.closest('[data-film],[data-image]'))motionUpdate()});motionUpdate();
 // Scroll-snap controls and pointer-drag for desktop, native touch scrolling for mobile.
 $$('.swipe-track').forEach(track=>{
