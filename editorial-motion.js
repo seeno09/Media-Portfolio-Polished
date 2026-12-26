@@ -29,7 +29,7 @@ function prepare(v,urgent=false){
 function updateSound(){
  if(!soundtrack||!soundToggle)return;
  const playing=soundOn&&!motionPaused&&!document.hidden&&!viewer.open&&montage&&!montage.paused&&visibleMotion.has(montage);
- if(playing){if(soundtrack.readyState&&Math.abs(soundtrack.currentTime-montage.currentTime)>.4)soundtrack.currentTime=montage.currentTime;soundtrack.play().catch(()=>{soundOn=false;updateSound()})}
+ if(playing){soundtrack.play().catch(()=>{soundOn=false;updateSound()})}
  else soundtrack.pause();
  soundToggle.setAttribute('aria-pressed',String(soundOn));
  soundToggle.setAttribute('aria-label',soundOn?'Mute background music':'Turn on background music');
@@ -66,10 +66,10 @@ if('IntersectionObserver'in window){
  allMotion.forEach(v=>{pre.observe(v);m.observe(v)});
 }else allMotion.forEach(v=>{near.add(v);visibleMotion.add(v)});
 motionToggle?.addEventListener('click',()=>{motionPaused=!motionPaused;motionUpdate()});
-soundToggle?.addEventListener('click',()=>{soundOn=!soundOn;if(soundOn&&motionPaused)motionPaused=false;motionUpdate();if(soundOn&&soundtrack){soundtrack.currentTime=montage?.currentTime||0;soundtrack.play().catch(()=>{soundOn=false;updateSound()})}});
-soundtrack?.addEventListener('loadedmetadata',()=>{if(soundOn&&montage)soundtrack.currentTime=montage.currentTime});
+soundToggle?.addEventListener('click',()=>{soundOn=!soundOn;if(soundOn&&motionPaused)motionPaused=false;motionUpdate();if(soundOn&&soundtrack){soundtrack.play().catch(()=>{soundOn=false;updateSound()})}});
+
 montage?.addEventListener('waiting',()=>soundtrack?.pause());
-montage?.addEventListener('seeked',()=>{if(soundOn&&soundtrack?.readyState)soundtrack.currentTime=montage.currentTime;updateSound()});
+montage?.addEventListener('seeked',updateSound);
 mobile.addEventListener?.('change',()=>{if(montage){montage.poster=mobile.matches?montage.dataset.mobilePoster:'/assets/portfolio-fast/v7/home-wide.webp';montage.removeAttribute('src');motionUpdate()}});
 document.addEventListener('visibilitychange',motionUpdate);viewer.addEventListener('close',motionUpdate);document.addEventListener('click',e=>{if(e.target.closest('[data-film],[data-image]'))motionUpdate()});motionUpdate();
 // Scroll-snap controls and pointer-drag for desktop, native touch scrolling for mobile.
