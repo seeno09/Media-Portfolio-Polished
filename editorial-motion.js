@@ -84,7 +84,7 @@ if('IntersectionObserver'in window){
  allMotion.forEach(v=>{pre.observe(v);m.observe(v)});
  // Eating Monk films preload while the visitor approaches the gallery, without playing off-screen.
  const earlyEating=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&!motionPaused&&!document.hidden)prepare(e.target,true)},{rootMargin:'1200px 300px',threshold:0});
- $('#eating .eating-media video[data-motion]').forEach(v=>earlyEating.observe(v));
+ $$('#eating .eating-media video[data-motion]').forEach(v=>earlyEating.observe(v));
 }else allMotion.forEach(v=>{near.add(v);visibleMotion.add(v)});
 motionToggle?.addEventListener('click',()=>{motionPaused=!motionPaused;motionUpdate()});
 soundToggle?.addEventListener('click',()=>{
