@@ -13,7 +13,7 @@ $$('.reveal').forEach(el=>revealObserver&&!reduce?revealObserver.observe(el):el.
 
 // Native videos use early metadata loading, then play only while visible.
 const allMotion=$$('video[data-motion]'), montage=$('.collage-film'), motionToggle=$('.motion-toggle'), soundtrack=$('.hero-score'), soundToggle=$('.sound-toggle');
-let motionPaused=reduce||!!navigator.connection?.saveData,soundOn=false;
+let motionPaused=reduce||!!navigator.connection?.saveData,soundOn=!motionPaused,soundBlocked=false,soundStarting=false,soundAttempt=0;
 const near=new Set(),visibleMotion=new Set(),attempts=new WeakMap(),retryTimers=new WeakMap();
 const mobile=matchMedia('(max-width:560px)');
 if(montage&&mobile.matches&&montage.dataset.mobilePoster)montage.poster=montage.dataset.mobilePoster;
@@ -26,14 +26,32 @@ function prepare(v,urgent=false){
  if(v.getAttribute('src')!==src){v.preload=urgent?'auto':'metadata';v.src=src;v.load()}
  else if(urgent)v.preload='auto';
 }
-function updateSound(){
+function heroInView(){
+ if(!montage||!visibleMotion.has(montage))return false;
+ const r=montage.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0;
+}
+function renderSound(){
  if(!soundtrack||!soundToggle)return;
- const playing=soundOn&&!motionPaused&&!document.hidden&&!viewer.open&&montage&&!montage.paused&&visibleMotion.has(montage);
- if(playing){soundtrack.play().catch(()=>{soundOn=false;updateSound()})}
- else soundtrack.pause();
- soundToggle.setAttribute('aria-pressed',String(soundOn));
- soundToggle.setAttribute('aria-label',soundOn?'Mute background music':'Turn on background music');
- soundToggle.innerHTML=soundOn?'<span aria-hidden="true">♪</span> Sound off':'<span aria-hidden="true">♪</span> Sound on';
+ const active=soundOn&&!soundBlocked&&!soundtrack.paused;
+ soundToggle.setAttribute('aria-pressed',String(active));
+ soundToggle.setAttribute('aria-label',active?'Mute background music':'Enable background music');
+ soundToggle.innerHTML=active?'<span aria-hidden="true">♪</span> Sound off':'<span aria-hidden="true">♪</span> Sound on';
+}
+function pauseScore(){
+ if(!soundtrack)return;
+ if(soundStarting||!soundtrack.paused){++soundAttempt;soundStarting=false;soundtrack.pause()}
+}
+function updateSound(gesture=false){
+ if(!soundtrack||!soundToggle)return;
+ const eligible=soundOn&&!motionPaused&&!document.hidden&&!viewer.open&&heroInView();
+ const playing=eligible&&(gesture||(!montage.paused&&montage.readyState>=2));
+ if(!playing){pauseScore();renderSound();return}
+ if(gesture)soundBlocked=false;
+ if(!soundBlocked&&(gesture||!soundStarting)&&soundtrack.paused){
+  const request=++soundAttempt;soundStarting=true;
+  soundtrack.play().then(()=>{if(request!==soundAttempt)return;soundStarting=false;soundBlocked=false;if(!soundOn||motionPaused||document.hidden||viewer.open||!heroInView())pauseScore();renderSound()}).catch(err=>{if(request!==soundAttempt)return;soundStarting=false;if(err?.name==='NotAllowedError'||err?.name==='NotSupportedError')soundBlocked=true;renderSound()});
+ }
+ renderSound();
 }
 function motionUpdate(){
  for(const v of allMotion){
@@ -64,12 +82,31 @@ if('IntersectionObserver'in window){
  const pre=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){near.add(e.target);if(!motionPaused&&!document.hidden)prepare(e.target,false)}else near.delete(e.target)}},{rootMargin:'620px 260px',threshold:0});
  const m=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>.04){visibleMotion.add(e.target);if(e.target.dataset.failed){delete e.target.dataset.failed;attempts.set(e.target,0);e.target.removeAttribute('src')}}else visibleMotion.delete(e.target)}motionUpdate()},{threshold:[0,.05,.3]});
  allMotion.forEach(v=>{pre.observe(v);m.observe(v)});
+ // Eating Monk films preload while the visitor approaches the gallery, without playing off-screen.
+ const earlyEating=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&!motionPaused&&!document.hidden)prepare(e.target,true)},{rootMargin:'1200px 300px',threshold:0});
+ $('#eating .eating-media video[data-motion]').forEach(v=>earlyEating.observe(v));
 }else allMotion.forEach(v=>{near.add(v);visibleMotion.add(v)});
 motionToggle?.addEventListener('click',()=>{motionPaused=!motionPaused;motionUpdate()});
-soundToggle?.addEventListener('click',()=>{soundOn=!soundOn;if(soundOn&&motionPaused)motionPaused=false;motionUpdate();if(soundOn&&soundtrack){soundtrack.play().catch(()=>{soundOn=false;updateSound()})}});
+soundToggle?.addEventListener('click',()=>{
+ if(soundOn&&!soundBlocked&&!soundtrack?.paused){soundOn=false;pauseScore();renderSound();return}
+ soundOn=true;soundBlocked=false;if(motionPaused){motionPaused=false;motionUpdate()}
+ updateSound(true);
+});
+// A fresh browser may require a trusted click, tap or keypress before any audible playback.
+function unlockIntroSound(event){
+ if(!event.isTrusted||!soundOn||motionPaused||document.hidden||viewer.open||!heroInView()||event.target?.closest?.('.sound-toggle'))return;
+ if(soundBlocked||soundtrack?.paused)updateSound(true);
+}
+document.addEventListener('pointerup',unlockIntroSound,{passive:true});
+document.addEventListener('touchend',unlockIntroSound,{passive:true});
+document.addEventListener('click',unlockIntroSound,{passive:true});
+document.addEventListener('keydown',event=>{if(!event.repeat&&event.key!=='Escape')unlockIntroSound(event)});
+soundtrack?.addEventListener('playing',renderSound);
+soundtrack?.addEventListener('pause',renderSound);
+soundtrack?.addEventListener('error',()=>{soundBlocked=true;renderSound()});
 
-montage?.addEventListener('waiting',()=>soundtrack?.pause());
-montage?.addEventListener('seeked',updateSound);
+montage?.addEventListener('waiting',()=>{pauseScore();renderSound()});
+montage?.addEventListener('seeked',()=>updateSound());
 mobile.addEventListener?.('change',()=>{if(montage){montage.poster=mobile.matches?montage.dataset.mobilePoster:'/assets/portfolio-fast/v7/home-wide.webp';montage.removeAttribute('src');motionUpdate()}});
 document.addEventListener('visibilitychange',motionUpdate);viewer.addEventListener('close',motionUpdate);document.addEventListener('click',e=>{if(e.target.closest('[data-film],[data-image]'))motionUpdate()});motionUpdate();
 // Scroll-snap controls and pointer-drag for desktop, native touch scrolling for mobile.
