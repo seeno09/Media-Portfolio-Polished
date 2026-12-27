@@ -304,3 +304,13 @@
   .tunnel-stage.campaign-stage .hero-script{font-size:clamp(24px,7.5vw,36px);margin-top:10px}
   .tunnel-stage.campaign-stage .hero-controls{bottom:85px;left:50%;right:auto;transform:translateX(-50%);gap:8px}
 }
+
+/* Cinematic portfolio edition: keep the original design and media systems. */
+.tunnel-stage.campaign-stage .hero-text{width:min(90%,1100px)}
+.tunnel-stage.campaign-stage h1.cinematic-title{font-size:clamp(36px,6.4vw,98px);line-height:.88;white-space:normal;letter-spacing:-.025em;text-wrap:balance}
+.tunnel-stage.campaign-stage .hero-script{font-size:clamp(23px,3vw,42px)}
+.lifestyle-fashion{margin-top:clamp(60px,9vw,120px);padding-top:24px;border-top:1px solid currentColor}
+#beyond .fashion-title h2{font-size:clamp(58px,12vw,175px)}
+#chokkha .display,#eating .display{font-size:clamp(65px,11vw,160px)}
+.index-title{font-size:clamp(50px,8vw,124px)}
+@media(max-width:560px){.tunnel-stage.campaign-stage h1.cinematic-title{font-size:clamp(29px,8.5vw,48px);line-height:.95}.tunnel-stage.campaign-stage .hero-script{font-size:clamp(20px,5.5vw,30px)} #beyond .fashion-title h2{font-size:clamp(48px,14vw,77px)} #chokkha .display,#eating .display{font-size:clamp(50px,14vw,84px)} .index-title{font-size:clamp(40px,10vw,60px)}}
